@@ -1,0 +1,170 @@
+.weather-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 1.5s ease;
+}
+
+/* آفتابی */
+.weather-clear {
+  background: linear-gradient(135deg, #164e91, #438bd1, #f6b94a);
+}
+
+.sun-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(255, 210, 90, 0.3);
+  filter: blur(70px);
+  top: 10%;
+  right: 15%;
+  animation: sunPulse 5s infinite alternate;
+}
+
+/* ابری */
+.weather-cloudy {
+  background: linear-gradient(135deg, #455b75, #8295aa);
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50px;
+  filter: blur(8px);
+  animation: cloudMove 20s linear infinite;
+}
+
+.cloud-one {
+  top: 20%;
+  left: -200px;
+}
+
+.cloud-two {
+  top: 45%;
+  left: -300px;
+  animation-delay: -8s;
+  animation-duration: 28s;
+}
+
+.cloud-three {
+  top: 70%;
+  left: -250px;
+  animation-delay: -15s;
+  animation-duration: 24s;
+}
+
+/* بارانی */
+.weather-rain {
+  background: linear-gradient(135deg, #172b4d, #344b70);
+}
+
+.raindrop {
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  height: 18px;
+  background: rgba(220, 240, 255, 0.55);
+  animation: rainFall linear infinite;
+}
+
+/* برفی */
+.weather-snow {
+  background: linear-gradient(135deg, #647f9e, #b9d4e9);
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px white;
+  animation: snowFall linear infinite;
+}
+
+/* طوفانی */
+.weather-storm {
+  background: linear-gradient(135deg, #101626, #303d59);
+}
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  animation: lightningFlash 7s infinite;
+}
+
+/* انیمیشن‌ها */
+@keyframes sunPulse {
+  from {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes rainFall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes snowFall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(60px, 110vh);
+  }
+}
+
+@keyframes lightningFlash {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.7;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0.5;
+  }
+  98% {
+    opacity: 0;
+  }
+}
+
+/* کاهش حرکت برای کاربرانی که این تنظیم را فعال کرده‌اند */
+@media (prefers-reduced-motion: reduce) {
+  .weather-background *,
+  .weather-background {
+    animation: none !important;
+    transition: none !important;
+  }
+}
